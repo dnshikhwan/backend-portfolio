@@ -1,4 +1,4 @@
-// Content source: github.com/dnshikhwan/dnshikhwan (profile README) and each project's own README, fetched 2026-12-12.
+// Content source: GitHub profile and project READMEs (fetched 2026-12-12), and the owner's résumé (PDF in public/resume.pdf).
 
 export type Station = { name: string; detail: string; planned?: boolean };
 
@@ -22,7 +22,7 @@ export const lines: Line[] = [
 		name: 'SocialPulse AI',
 		tagline: 'Analytics platform for top YouTube creators',
 		status: 'In progress',
-		proves: 'Idempotent daily ingestion, Bronze to Gold models, tests on every grain, keyless CI on Google Cloud.',
+		proves: 'Idempotent daily ingestion into a Parquet lake on Google Cloud, 60+ tests, keyless CI with Workload Identity Federation. Phase 1 built; the rest is planned.',
 		stamp: 'dash',
 		summary:
 			'Tracks top creators every day, turns raw API data into tested historical analytics, and lets anyone ask an AI copilot about the numbers. Infrastructure is Terraform on Google Cloud; CI/CD on GitHub Actions authenticates with Workload Identity Federation, so no keys are stored.',
@@ -43,21 +43,21 @@ export const lines: Line[] = [
 		name: 'OptiTruck',
 		tagline: 'Truck load and route optimisation (final-year project)',
 		status: 'Live demo',
-		proves: 'Four packing heuristics, rule checks, 2-opt routes, queued jobs with live progress.',
+		proves: 'p95 API latency under 70 ms across 2,830 requests at 20 concurrent users, 0 errors, with 5 packing solvers on BullMQ worker threads.',
 		stamp: 'ok',
 		summary:
-			'A multi-tenant NestJS API for companies, invitations, drivers, trucks and shipments, with JWT auth, PostgreSQL (TypeORM) and Redis caching. The hard part is the optimisation, which runs off the request path.',
+			'A multi-tenant NestJS API for companies, invitations, drivers, trucks and shipments, with JWT auth, PostgreSQL (TypeORM) and Redis caching. Moving the optimisation to BullMQ worker threads cut event-loop blocking by 3.7 seconds per job. Deployed on AWS EC2 (Docker, Nginx, SSL) and Vercel, with an interactive Three.js load viewer and English/Russian i18n. Validated on 30 benchmark instances and defended in July 2026.',
 		stations: [
 			{ name: 'Shipment', detail: 'A company submits cargo and a truck to plan.' },
 			{ name: 'BullMQ queue', detail: 'Long optimisation jobs run on BullMQ queues and worker threads.' },
-			{ name: '3D packing', detail: 'Several heuristics run on the same load: Bottom-Left-Fill, Extreme Point, GRASP-VND and greedy search.' },
+			{ name: '3D packing', detail: 'Five solvers run on the same load: Greedy, First-Fit Decreasing, Bottom-Left-Fill, Extreme Point and GRASP/VND.' },
 			{ name: 'Rule checks', detail: 'Each plan is checked against centre of gravity, fragility, support and LIFO unloading for multi-stop routes.' },
 			{ name: '2-opt route', detail: 'Delivery routes start from nearest-neighbour construction, then 2-opt improvement.' },
 			{ name: 'Live progress', detail: 'Progress is pushed to the browser over Socket.IO.' },
 		],
 		stack: ['TypeScript', 'NestJS', 'PostgreSQL', 'Redis', 'BullMQ', 'Socket.IO', 'React'],
 		links: [
-			{ label: 'Live demo', href: 'https://optitruck-client.vercel.app' },
+			{ label: 'Live demo', href: 'https://optitruck.danishikhwan.dev' },
 			{ label: 'Server repo', href: 'https://github.com/dnshikhwan/optitruck-server' },
 			{ label: 'Client repo', href: 'https://github.com/dnshikhwan/optitruck-client' },
 		],
@@ -67,10 +67,10 @@ export const lines: Line[] = [
 		name: 'Document Ingestion Pipeline',
 		tagline: 'Local extraction of invoices and financial reports (English and Malay)',
 		status: 'Learning project',
-		proves: 'Totals must reconcile. Results are verified, unverified or low_confidence.',
+		proves: '0 of 134 corrupted copies of one real invoice marked verified; 99.58% of cells read correctly on synthetic invoices; 340+ tests in CI.',
 		stamp: 'plain',
 		summary:
-			'Turns a PDF or image into Markdown and structured tables, then uses arithmetic to decide whether the numbers it read can be trusted. Free and local: no paid APIs, and documents never leave the machine.',
+			'Turns a PDF or image into Markdown and structured tables, then uses arithmetic to decide whether the numbers it read can be trusted. Free and local: no paid APIs, and documents never leave the machine. Prompts were tuned on one real invoice, so held-out real invoices are the next test.',
 		stations: [
 			{ name: 'PDF or image', detail: 'Invoices and financial reports.' },
 			{ name: 'Docling', detail: 'Text, tables and layout. Used first because a vision model on every page is slow and can invent digits.' },
@@ -79,7 +79,7 @@ export const lines: Line[] = [
 			{ name: 'Result status', detail: 'verified, unverified or low_confidence. A number that could not be checked is never reported as correct.' },
 		],
 		note: 'Not affiliated with Reducto, whose product it takes after.',
-		stack: ['Python', 'Docling', 'Qwen', 'TypeScript'],
+		stack: ['Python', 'FastAPI', 'Docling', 'llama.cpp (Qwen 4B)', 'Next.js', 'pytest', 'Vitest'],
 		links: [{ label: 'Repository', href: 'https://github.com/dnshikhwan/reducto-clone' }],
 	},
 	{
@@ -114,22 +114,25 @@ export const moreProjects = [
 ];
 
 export const background = [
-	{ when: '2022 – 2026', what: 'B.Sc. Software Engineering', where: 'Moscow Aviation Institute, Russia (scholarship)' },
-	{ when: '2024', what: 'Backend Developer Intern', where: 'Built an AI-powered real-time chat application (Express, TypeScript, WebSockets)' },
-	{ when: 'May – Aug 2021', what: 'Junior Application Developer', where: 'HPCS Sdn Bhd' },
-	{ when: '2019', what: '2nd place', where: 'Young Founder Summit Asia, Beijing' },
+	{ when: 'Sep – Nov 2026', what: 'Digital Operation Engineer (contract)', where: "Ask4Key Sdn Bhd. Built the vector database and retrieval layer behind an internal RAG assistant for engineers." },
+	{ when: 'Dec 2024 – Feb 2025', what: 'Backend Developer Intern', where: 'PixelPro Sdn Bhd. Real-time messaging (MongoDB, Socket.IO, Express, React): 20% lower message latency, OTP-based MFA, automated role-based access control.' },
+	{ when: 'May – Jul 2021', what: 'Junior Application Developer (contract)', where: 'HPCS Sdn Bhd. Client admin panels in React, a library of 20+ reusable components.' },
+	{ when: '2022 – 2026', what: 'B.Sc. Software Engineering, CGPA 4.35/5', where: 'Moscow Aviation Institute, Russia' },
+	{ when: '2020', what: 'Young Malaysian Digital Hero', where: 'Awarded by YB Gobind Singh Deo' },
+	{ when: '2019', what: '2nd place', where: 'Young Founder Summit Asia' },
 ];
 
 export const skills = [
-	{ area: 'Data', items: 'Python, Polars, dbt, DuckDB, Dagster, Parquet, PostgreSQL' },
-	{ area: 'Cloud and infra', items: 'Google Cloud, Terraform, Docker, GitHub Actions' },
-	{ area: 'Backend', items: 'TypeScript, Node.js, NestJS, Express, GraphQL, Redis, BullMQ, Socket.IO' },
-	{ area: 'Frontend', items: 'React, Next.js, TailwindCSS' },
+	{ area: 'AI and LLM', items: 'RAG, vector databases, local LLM inference (llama.cpp), Docling, OpenAI API, JSON-schema output validation' },
+	{ area: 'Backend', items: 'TypeScript, Node.js, NestJS, Express, FastAPI, Django, GraphQL, REST, WebSockets, Socket.IO, BullMQ' },
+	{ area: 'Data', items: 'Python, Polars, dbt, DuckDB, Dagster, Parquet, PostgreSQL, Redis, MongoDB, Prisma, TypeORM' },
+	{ area: 'DevOps and testing', items: 'Docker, GitHub Actions, AWS (EC2, S3), Google Cloud, Terraform, Nginx, k6, Jest, Vitest, pytest' },
+	{ area: 'Frontend', items: 'React, Next.js, TailwindCSS, Three.js' },
 ];
 
 export const contact = {
 	email: 'danishikhwn03@gmail.com',
 	github: 'https://github.com/dnshikhwan',
-	linkedin: 'https://my.linkedin.com/in/ahmad-danish-ikhwan-bin-zairul-akhbar-6895a215a',
+	linkedin: 'https://www.linkedin.com/in/ahmad-danish-ikhwan',
 	resume: '/resume.pdf',
 };

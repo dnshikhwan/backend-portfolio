@@ -2,9 +2,9 @@ import './globals.css';
 import type { Metadata } from 'next';
 import { Analytics } from '@vercel/analytics/next';
 
-const title = 'Ahmad Danish Ikhwan | Backend & Data Engineer';
+const title = 'Ahmad Danish Ikhwan | Full Stack AI & Backend Engineer';
 const description =
-	'Backend and data engineer in Shah Alam, Malaysia. Idempotent ingestion, tested warehouse models, job queues and real-time services. Projects: SocialPulse AI, OptiTruck, a document ingestion pipeline.';
+	'Full Stack AI and backend engineer in Shah Alam, Malaysia. RAG retrieval, local LLM document parsing, job queues and data pipelines. Projects: SocialPulse AI, OptiTruck, a local invoice ingestion engine.';
 
 export const metadata: Metadata = {
 	metadataBase: new URL('https://danishikhwan.dev'),

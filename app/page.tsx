@@ -34,10 +34,10 @@ export default function Home() {
 								))}
 							</h1>
 							<div>
-								<p className="hero-fade text-xl sm:text-2xl font-semibold">Backend &amp; Data Engineer</p>
-								<p className="hero-fade mt-1 text-ink-soft">Shah Alam, Malaysia · Software Engineering graduate, Moscow Aviation Institute</p>
+								<p className="hero-fade text-xl sm:text-2xl font-semibold">Full Stack AI &amp; Backend Engineer</p>
+								<p className="hero-fade mt-1 text-ink-soft">Shah Alam, Malaysia · Software Engineering graduate, Moscow Aviation Institute, 2026</p>
 								<p className="hero-fade mt-5 max-w-[46ch] leading-relaxed">
-									I build backend systems and data pipelines that hold up in production: job queues, real-time services, idempotent ingestion and tested warehouse models.
+									I build backend systems, data pipelines and local LLM tooling that hold up in production: job queues, RAG retrieval, idempotent ingestion and arithmetic-verified document parsing.
 								</p>
 								<div className="hero-fade mt-6 flex flex-wrap gap-3">
 									<a href={contact.resume} className="btn-primary" target="_blank" rel="noopener noreferrer">Download résumé</a>
@@ -123,8 +123,8 @@ export default function Home() {
 			<section id="contact" className="border-t-[3px] border-double border-ink bg-paper-light scroll-mt-6" aria-labelledby="contact-h">
 				<div className="sheet grid gap-12 lg:grid-cols-2 py-16">
 					<div>
-						<h2 id="contact-h" data-rise className="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.02] text-balance">Looking for a backend or data engineer?</h2>
-						<p className="mt-5 max-w-[46ch] text-lg">Open to backend and data engineering roles. Write to me and I will reply.</p>
+						<h2 id="contact-h" data-rise className="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.02] text-balance">Hiring a full stack AI or backend engineer?</h2>
+						<p className="mt-5 max-w-[46ch] text-lg">Open to Full Stack AI, backend and software engineering roles, including graduate trainee. Write to me and I will reply.</p>
 						<ul className="mt-8 space-y-3 font-semibold">
 							<li><a className="link-strong" href={`mailto:${contact.email}`}>{contact.email}</a></li>
 							<li><a className="link-strong" href={contact.github} target="_blank" rel="noopener noreferrer">GitHub<span className="sr-only"> (opens in a new tab)</span></a></li>
