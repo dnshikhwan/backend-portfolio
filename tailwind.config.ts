@@ -1,13 +1,21 @@
 import type { Config } from 'tailwindcss';
 
 export default {
-	content: ['./pages/**/*.{js,ts,jsx,tsx,mdx}', './components/**/*.{js,ts,jsx,tsx,mdx}', './app/**/*.{js,ts,jsx,tsx,mdx}'],
-	darkMode: 'class',
+	content: ['./app/**/*.{js,ts,jsx,tsx,mdx}'],
 	theme: {
 		extend: {
+			fontFamily: { sans: ['Golos Text', 'system-ui', 'sans-serif'] },
 			colors: {
-				background: 'var(--background)',
-				foreground: 'var(--foreground)',
+				paper: 'var(--paper)',
+				'paper-light': 'var(--paper-light)',
+				ink: 'var(--ink)',
+				'ink-soft': 'var(--ink-soft)',
+				'line-red': 'var(--line-red)',
+				'line-green': 'var(--line-green)',
+				'line-blue': 'var(--line-blue)',
+				'line-orange': 'var(--line-orange)',
+				'line-red-ink': 'var(--line-red-ink)',
+				'line-green-ink': 'var(--line-green-ink)',
 			},
 		},
 	},
