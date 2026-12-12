@@ -1,4 +1,5 @@
-import BenchFigure from './components/BenchFigure';
+import PipelineScene from './components/PipelineScene';
+import ScrollMotion from './components/ScrollMotion';
 import ProjectRows from './components/ProjectRows';
 import ContactForm from './components/ContactForm';
 import { moreProjects, background, skills, contact } from './data';
@@ -21,34 +22,54 @@ export default function Home() {
 						</ul>
 					</nav>
 				</header>
+			</div>
 
-				<main>
-					<section className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center pt-10 pb-14">
-						<div>
-							<h1 className="text-[2.8rem] sm:text-6xl lg:text-[4.4rem] font-extrabold tracking-[-0.035em] leading-[0.95] text-balance">Ahmad Danish Ikhwan</h1>
-							<p className="mt-4 text-xl sm:text-2xl font-semibold">Backend &amp; Data Engineer</p>
-							<p className="mt-1 text-ink-soft">Shah Alam, Malaysia · Software Engineering graduate, Moscow Aviation Institute</p>
-							<p className="mt-5 max-w-[48ch] leading-relaxed">
-								I build backend systems and data pipelines that hold up in production: job queues, real-time services, idempotent ingestion and tested warehouse models.
-							</p>
-							<div className="mt-6 flex flex-wrap gap-3">
-								<a href={contact.resume} className="btn-primary" target="_blank" rel="noopener noreferrer">Download résumé</a>
-								<a href={`mailto:${contact.email}`} className="btn-secondary">Email me</a>
+			<main>
+				<div className="sheet">
+					<section className="hero" aria-labelledby="hero-h">
+						<div className="grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:items-end pt-10 pb-10">
+							<h1 id="hero-h" className="hero-title" aria-label="Ahmad Danish Ikhwan">
+								{['Ahmad', 'Danish', 'Ikhwan'].map((w) => (
+									<span key={w} className="hero-line" aria-hidden="true"><span className="hero-line-in">{w}</span></span>
+								))}
+							</h1>
+							<div>
+								<p className="hero-fade text-xl sm:text-2xl font-semibold">Backend &amp; Data Engineer</p>
+								<p className="hero-fade mt-1 text-ink-soft">Shah Alam, Malaysia · Software Engineering graduate, Moscow Aviation Institute</p>
+								<p className="hero-fade mt-5 max-w-[46ch] leading-relaxed">
+									I build backend systems and data pipelines that hold up in production: job queues, real-time services, idempotent ingestion and tested warehouse models.
+								</p>
+								<div className="hero-fade mt-6 flex flex-wrap gap-3">
+									<a href={contact.resume} className="btn-primary" target="_blank" rel="noopener noreferrer">Download résumé</a>
+									<a href={`mailto:${contact.email}`} className="btn-secondary">Email me</a>
+								</div>
 							</div>
-							<p className="mt-5 text-sm text-ink-soft max-w-[48ch]">The machine is my current project, SocialPulse AI. Press a pin to fail a test and watch the gate.</p>
 						</div>
-						<BenchFigure />
+						<div className="hero-rail-wrap" aria-hidden="true">
+							<div className="hero-rail" data-hero-rail>
+								<span className="hero-rail-line" />
+								<span className="hero-gate" style={{ left: '22%' }}><i>ingest</i></span>
+								<span className="hero-gate" style={{ left: '52%' }}><i>test</i></span>
+								<span className="hero-gate" style={{ left: '82%' }}><i>publish</i></span>
+								{[0, 1, 2].map((i) => <span key={i} className="hero-packet" data-hero-packet />)}
+							</div>
+							<p className="hero-rail-hint">Scroll to run the pipeline</p>
+						</div>
 					</section>
+				</div>
 
-					<section id="projects" className="scroll-mt-6 pb-14" aria-labelledby="projects-h">
-						<h2 id="projects-h" className="text-3xl md:text-4xl font-extrabold tracking-tight">Statement of work</h2>
+				<PipelineScene />
+
+				<div className="sheet">
+					<section id="projects" className="scroll-mt-6 pt-20 md:pt-32 pb-14" aria-labelledby="projects-h">
+						<h2 id="projects-h" data-rise className="text-3xl md:text-4xl font-extrabold tracking-tight">Statement of work</h2>
 						<p className="mt-2 mb-6 text-ink-soft max-w-[62ch]">Four highlighted projects, with the status each one can honestly claim. Open a row to see its pipeline stage by stage.</p>
 						<ProjectRows />
 						<p className="mt-4 text-sm text-ink-soft max-w-[70ch]">A status is only as strong as what could be checked, the same rule my document pipeline follows. Nothing here is certified or production-audited.</p>
 					</section>
 
 					<section className="py-14 border-t-[3px] border-double border-ink" aria-labelledby="more-h">
-						<h2 id="more-h" className="text-3xl md:text-4xl font-extrabold tracking-tight">More projects</h2>
+						<h2 id="more-h" data-rise className="text-3xl md:text-4xl font-extrabold tracking-tight">More projects</h2>
 						<div className="mt-8">
 							<table className="timetable stack-s w-full">
 								<thead className="sr-only">
@@ -70,7 +91,7 @@ export default function Home() {
 					</section>
 
 					<section id="background" className="py-14 border-t-[3px] border-double border-ink scroll-mt-6" aria-labelledby="bg-h">
-						<h2 id="bg-h" className="text-3xl md:text-4xl font-extrabold tracking-tight">Background</h2>
+						<h2 id="bg-h" data-rise className="text-3xl md:text-4xl font-extrabold tracking-tight">Background</h2>
 						<div className="mt-8 grid gap-12 lg:grid-cols-2">
 							<table className="timetable w-full">
 								<caption className="sr-only">Education and experience</caption>
@@ -97,13 +118,12 @@ export default function Home() {
 						</div>
 						<p className="mt-8 text-ink-soft">Now: building SocialPulse AI. Learning Dagster, dbt analytics engineering, and LLM-powered data apps (Text-to-SQL and RAG).</p>
 					</section>
-				</main>
-			</div>
+				</div>
 
 			<section id="contact" className="border-t-[3px] border-double border-ink bg-paper-light scroll-mt-6" aria-labelledby="contact-h">
 				<div className="sheet grid gap-12 lg:grid-cols-2 py-16">
 					<div>
-						<h2 id="contact-h" className="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.02] text-balance">Looking for a backend or data engineer?</h2>
+						<h2 id="contact-h" data-rise className="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.02] text-balance">Looking for a backend or data engineer?</h2>
 						<p className="mt-5 max-w-[46ch] text-lg">Open to backend and data engineering roles. Write to me and I will reply.</p>
 						<ul className="mt-8 space-y-3 font-semibold">
 							<li><a className="link-strong" href={`mailto:${contact.email}`}>{contact.email}</a></li>
@@ -115,6 +135,9 @@ export default function Home() {
 					<ContactForm />
 				</div>
 			</section>
+			</main>
+
+			<ScrollMotion />
 
 			<footer className="sheet py-8 text-sm text-ink-soft">Ahmad Danish Ikhwan · Content from GitHub, December 2026</footer>
 		</>
