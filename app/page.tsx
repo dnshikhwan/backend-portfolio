@@ -34,7 +34,7 @@ export default function Home() {
 								))}
 							</h1>
 							<div>
-								<p className="hero-fade text-xl sm:text-2xl font-semibold">Full Stack AI &amp; Backend Engineer</p>
+								<p className="hero-fade text-xl sm:text-2xl font-semibold">Software Engineer — Backend, Full-Stack &amp; AI</p>
 								<p className="hero-fade mt-1 text-ink-soft">Shah Alam, Malaysia · Software Engineering graduate, Moscow Aviation Institute, 2026</p>
 								<p className="hero-fade mt-5 max-w-[46ch] leading-relaxed">
 									I build backend systems, data pipelines and local LLM tooling that hold up in production: job queues, RAG retrieval, idempotent ingestion and arithmetic-verified document parsing.
@@ -63,9 +63,9 @@ export default function Home() {
 				<div className="sheet">
 					<section id="projects" className="scroll-mt-6 pt-20 md:pt-32 pb-14" aria-labelledby="projects-h">
 						<h2 id="projects-h" data-rise className="text-3xl md:text-4xl font-extrabold tracking-tight">Statement of work</h2>
-						<p className="mt-2 mb-6 text-ink-soft max-w-[62ch]">Four highlighted projects, with the status each one can honestly claim. Open a row to see its pipeline stage by stage.</p>
+						<p className="mt-2 mb-6 text-ink-soft max-w-[62ch]">Three highlighted projects with verified metrics and live/CI proof. Open a row to inspect each pipeline stage by stage.</p>
 						<ProjectRows />
-						<p className="mt-4 text-sm text-ink-soft max-w-[70ch]">A status is only as strong as what could be checked, the same rule my document pipeline follows. Nothing here is certified or production-audited.</p>
+						<p className="mt-4 text-sm text-ink-soft max-w-[70ch]">Every status reflects what is built and tested in the repository.</p>
 					</section>
 
 					<section className="py-14 border-t-[3px] border-double border-ink" aria-labelledby="more-h">
@@ -116,15 +116,15 @@ export default function Home() {
 								</tbody>
 							</table>
 						</div>
-						<p className="mt-8 text-ink-soft">Now: building SocialPulse AI. Learning Dagster, dbt analytics engineering, and LLM-powered data apps (Text-to-SQL and RAG).</p>
+						<p className="mt-8 text-ink-soft">Now: expanding SocialPulse (Polars, Parquet, dbt, DuckDB, GCS, Terraform) with Dagster orchestration and automated data testing.</p>
 					</section>
 				</div>
 
 			<section id="contact" className="border-t-[3px] border-double border-ink bg-paper-light scroll-mt-6" aria-labelledby="contact-h">
 				<div className="sheet grid gap-12 lg:grid-cols-2 py-16">
 					<div>
-						<h2 id="contact-h" data-rise className="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.02] text-balance">Hiring a full stack AI or backend engineer?</h2>
-						<p className="mt-5 max-w-[46ch] text-lg">Open to Full Stack AI, backend and software engineering roles, including graduate trainee. Write to me and I will reply.</p>
+						<h2 id="contact-h" data-rise className="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.02] text-balance">Hiring a backend, full-stack, or AI engineer?</h2>
+						<p className="mt-5 max-w-[46ch] text-lg">Open to Software, Backend, Full-Stack, Data, and AI Systems Engineering roles in Malaysia or remote. Write to me and I will reply.</p>
 						<ul className="mt-8 space-y-3 font-semibold">
 							<li><a className="link-strong" href={`mailto:${contact.email}`}>{contact.email}</a></li>
 							<li><a className="link-strong" href={contact.github} target="_blank" rel="noopener noreferrer">GitHub<span className="sr-only"> (opens in a new tab)</span></a></li>
