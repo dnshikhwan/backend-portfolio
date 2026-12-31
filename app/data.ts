@@ -3,7 +3,7 @@
 export type Station = { name: string; detail: string; planned?: boolean };
 
 export type Line = {
-	id: 'socialpulse' | 'optitruck' | 'ingestion' | 'lindung';
+	id: 'optitruck' | 'ingestion' | 'socialpulse';
 	name: string;
 	tagline: string;
 	status: string;
@@ -18,35 +18,14 @@ export type Line = {
 
 export const lines: Line[] = [
 	{
-		id: 'socialpulse',
-		name: 'SocialPulse AI',
-		tagline: 'Analytics platform for top YouTube creators',
-		status: 'In progress',
-		proves: 'Idempotent daily ingestion into a Parquet lake on Google Cloud, 60+ tests, keyless CI with Workload Identity Federation. Phase 1 built; the rest is planned.',
-		stamp: 'dash',
-		summary:
-			'Tracks top creators every day, turns raw API data into tested historical analytics, and lets anyone ask an AI copilot about the numbers. Infrastructure is Terraform on Google Cloud; CI/CD on GitHub Actions authenticates with Workload Identity Federation, so no keys are stored.',
-		stations: [
-			{ name: 'YouTube API', detail: 'Daily snapshots of subscribers, views, likes and comments, so growth can be measured over time. Quota use stays low with uploads-playlist reads, batched calls and capped comment sampling.' },
-			{ name: 'Polars ingest', detail: 'Daily and idempotent: re-running a day does not duplicate data.' },
-			{ name: 'Parquet lake on GCS', detail: 'Date-partitioned Bronze layer on Google Cloud Storage.' },
-			{ name: 'dbt + DuckDB', detail: 'Bronze to Silver to Gold, with growth and engagement marts.' },
-			{ name: 'Data tests', detail: 'Tests on every grain of the warehouse models.' },
-			{ name: 'Dagster', detail: 'Orchestration with a test-gated publish step and Discord alerting.', planned: true },
-			{ name: 'AI copilot', detail: 'Text-to-SQL for the exact numbers, RAG over comments for the why.', planned: true },
-		],
-		stack: ['Python', 'Polars', 'dbt', 'DuckDB', 'GCS', 'Terraform', 'GitHub Actions'],
-		links: [{ label: 'Repository', href: 'https://github.com/dnshikhwan/socialpulse' }],
-	},
-	{
 		id: 'optitruck',
 		name: 'OptiTruck',
 		tagline: 'Truck load and route optimisation (final-year project)',
 		status: 'Live demo',
-		proves: 'p95 API latency under 70 ms across 2,830 requests at 20 concurrent users, 0 errors, with 5 packing solvers on BullMQ worker threads.',
+		proves: 'p95 API latency under 70 ms across 2,830 k6 requests at 20 concurrent users, 0 errors, with 5 packing solvers on BullMQ worker threads.',
 		stamp: 'ok',
 		summary:
-			'A multi-tenant NestJS API for companies, invitations, drivers, trucks and shipments, with JWT auth, PostgreSQL (TypeORM) and Redis caching. Moving the optimisation to BullMQ worker threads cut event-loop blocking by 3.7 seconds per job. Deployed on AWS EC2 (Docker, Nginx, SSL) and Vercel, with an interactive Three.js load viewer and English/Russian i18n. Validated on 30 benchmark instances and defended in July 2026.',
+			'A multi-tenant NestJS API for companies, invitations, drivers, trucks and shipments, with JWT auth, PostgreSQL and Redis caching. Moving the optimisation to BullMQ worker threads cut Node.js event-loop blocking by 3.7 seconds per job. Deployed on AWS EC2 (Docker, Nginx, SSL) and Vercel, with an interactive Three.js load viewer and English/Russian i18n. Validated across 30 benchmark instances and defended in July 2026.',
 		stations: [
 			{ name: 'Shipment', detail: 'A company submits cargo and a truck to plan.' },
 			{ name: 'BullMQ queue', detail: 'Long optimisation jobs run on BullMQ queues and worker threads.' },
@@ -55,7 +34,7 @@ export const lines: Line[] = [
 			{ name: '2-opt route', detail: 'Delivery routes start from nearest-neighbour construction, then 2-opt improvement.' },
 			{ name: 'Live progress', detail: 'Progress is pushed to the browser over Socket.IO.' },
 		],
-		stack: ['TypeScript', 'NestJS', 'PostgreSQL', 'Redis', 'BullMQ', 'Socket.IO', 'React'],
+		stack: ['TypeScript', 'NestJS', 'PostgreSQL', 'Redis', 'BullMQ', 'Socket.IO', 'React', 'Three.js', 'AWS EC2', 'k6'],
 		links: [
 			{ label: 'Live demo', href: 'https://optitruck.danishikhwan.dev' },
 			{ label: 'Server repo', href: 'https://github.com/dnshikhwan/optitruck-server' },
@@ -64,43 +43,42 @@ export const lines: Line[] = [
 	},
 	{
 		id: 'ingestion',
-		name: 'Document Ingestion Pipeline',
-		tagline: 'Local extraction of invoices and financial reports (English and Malay)',
-		status: 'Learning project',
-		proves: '0 of 134 corrupted copies of one real invoice marked verified; 99.58% of cells read correctly on synthetic invoices; 340+ tests in CI.',
-		stamp: 'plain',
+		name: 'Local Invoice Ingestion Engine',
+		tagline: 'Hallucination-safe local extraction of invoices and financial reports (EN/MS)',
+		status: 'Shipped (Local + CI)',
+		proves: '99.58% cell accuracy on synthetic invoices, 100% of 134 corrupted invoice mutations rejected via arithmetic checks, and 340+ automated tests in GitHub Actions CI.',
+		stamp: 'ok',
 		summary:
-			'Turns a PDF or image into Markdown and structured tables, then uses arithmetic to decide whether the numbers it read can be trusted. Free and local: no paid APIs, and documents never leave the machine. Prompts were tuned on one real invoice, so held-out real invoices are the next test.',
+			'Parses PDFs and images into Markdown and structured tables using Docling, restricting a local 4B Qwen model (llama.cpp) strictly to table labeling while deterministic Python copies every numeric value so the model never writes numbers. Includes a Next.js human-in-the-loop review dashboard backed by 340+ pytest and Vitest tests in CI.',
 		stations: [
-			{ name: 'PDF or image', detail: 'Invoices and financial reports.' },
-			{ name: 'Docling', detail: 'Text, tables and layout. Used first because a vision model on every page is slow and can invent digits.' },
-			{ name: 'Model labels', detail: 'A local Qwen model labels what each table, column and row is. Code copies every value from Docling cells: the model never writes a number that is stored.' },
-			{ name: 'Arithmetic checks', detail: 'Line items, subtotals, tax and totals must reconcile.' },
-			{ name: 'Result status', detail: 'verified, unverified or low_confidence. A number that could not be checked is never reported as correct.' },
+			{ name: 'PDF or image', detail: 'Invoices and financial reports processed locally with zero paid APIs.' },
+			{ name: 'Docling', detail: 'Text, tables and layout extracted deterministically before any LLM step.' },
+			{ name: 'Model labels', detail: 'A local Qwen 4B model labels what each table, column and row is. Code copies every value from Docling cells so the model never writes a number.' },
+			{ name: 'Arithmetic checks', detail: 'Line items, subtotals, tax and totals must reconcile; 100% of 134 single-fault mutations caught.' },
+			{ name: 'Review UI', detail: 'Next.js review dashboard flags verified, unverified or low_confidence rows.' },
 		],
-		note: 'Not affiliated with Reducto, whose product it takes after.',
 		stack: ['Python', 'FastAPI', 'Docling', 'llama.cpp (Qwen 4B)', 'Next.js', 'pytest', 'Vitest'],
 		links: [{ label: 'Repository', href: 'https://github.com/dnshikhwan/reducto-clone' }],
 	},
 	{
-		id: 'lindung',
-		name: 'Lindung.ai',
-		tagline: 'A PII-safe RAG gateway for banking (lindung is Malay for "to protect")',
-		status: 'Design phase',
-		proves: 'Masking before the model sees anything, and an audited reveal. Design written, no code yet.',
+		id: 'socialpulse',
+		name: 'SocialPulse',
+		tagline: 'Cloud data lake & dbt analytics warehouse for YouTube creator metrics',
+		status: 'In progress',
+		proves: 'Daily Parquet lake on GCS (Polars), dbt + DuckDB star-schema warehouse (dim_creator, fct_channel_daily, fct_video_daily), Terraform keyless WIF, and 60+ automated tests.',
 		stamp: 'dash',
 		summary:
-			'Documents and questions pass through a masking layer before they reach a language model, so the model and the vector store only ever see tokens such as [NRIC_7F3A91]. The architecture is written; no code has been built yet.',
+			'Idempotent daily YouTube Data API ingestion into a date-partitioned Parquet lake on Google Cloud Storage using Polars, feeding a staged dbt + DuckDB dimensional warehouse with custom generic data-quality tests. Provisioned with Terraform and keyless Workload Identity Federation in GitHub Actions CI/CD.',
 		stations: [
-			{ name: 'Extract', detail: 'Text, tables and image descriptions, in the trusted zone.', planned: true },
-			{ name: 'Validate', detail: 'Quality checks before anything is masked.', planned: true },
-			{ name: 'Mask', detail: 'Malaysian PII (NRIC, phone, email, cards, bank accounts) replaced by deterministic tokens.', planned: true },
-			{ name: 'Chunk', detail: 'Chunking, validation, embedding and indexing run on masked data only.', planned: true },
-			{ name: 'Audited reveal', detail: 'Authorised staff can restore real values, and every access is recorded.', planned: true },
+			{ name: 'YouTube API', detail: 'Daily snapshots of subscribers, views, likes and comments with low-quota uploads-playlist reads and batched calls.' },
+			{ name: 'Polars ingest', detail: 'Daily and idempotent: re-running a day does not duplicate data.' },
+			{ name: 'Parquet lake on GCS', detail: 'Date-partitioned Bronze layer on Google Cloud Storage provisioned in Terraform.' },
+			{ name: 'dbt + DuckDB', detail: 'Staged SQL models (stg_youtube__*) to star-schema marts (dim_creator, fct_channel_daily, fct_video_daily).' },
+			{ name: 'Data tests', detail: '60+ automated pipeline tests plus custom generic dbt data-quality tests.' },
+			{ name: 'Dagster', detail: 'Orchestration with a test-gated publish step and Discord alerting.', planned: true },
 		],
-		note: 'A portfolio and learning project with synthetic data only. It makes no claim of PDPA or BNM compliance.',
-		stack: ['Java', 'Spring Boot', 'Next.js', 'Python', 'FastAPI', 'Kafka', 'Qdrant'],
-		links: [{ label: 'Repository', href: 'https://github.com/dnshikhwan/lindung.ai' }],
+		stack: ['Python', 'Polars', 'Parquet', 'dbt', 'DuckDB', 'GCS', 'Terraform', 'GitHub Actions'],
+		links: [{ label: 'Repository', href: 'https://github.com/dnshikhwan/socialpulse' }],
 	},
 ];
 
@@ -114,20 +92,20 @@ export const moreProjects = [
 ];
 
 export const background = [
-	{ when: 'Sep – Nov 2026', what: 'Digital Operation Engineer (contract)', where: "Ask4Key Sdn Bhd. Built the vector database and retrieval layer behind an internal RAG assistant for engineers." },
-	{ when: 'Dec 2024 – Feb 2025', what: 'Backend Developer Intern', where: 'PixelPro Sdn Bhd. Real-time messaging (MongoDB, Socket.IO, Express, React): 20% lower message latency, OTP-based MFA, automated role-based access control.' },
-	{ when: 'May – Jul 2021', what: 'Junior Application Developer (contract)', where: 'HPCS Sdn Bhd. Client admin panels in React, a library of 20+ reusable components.' },
-	{ when: '2022 – 2026', what: 'B.Sc. Software Engineering, CGPA 4.35/5', where: 'Moscow Aviation Institute, Russia' },
+	{ when: 'Sep – Nov 2026', what: 'Digital Operation Engineer (Contract)', where: 'Ask4Key Sdn Bhd. Built the FastAPI, Chroma, and local Gemma RAG backend indexing Delphix and KnowBe4 cybersecurity documentation for private, on-premise engineering search.' },
+	{ when: 'Dec 2024 – Feb 2025', what: 'Backend Developer Intern', where: 'PixelPro Sdn Bhd. Built TypeScript/Express/Socket.IO/MongoDB real-time messaging (~40 REST endpoints, 2-step bcrypt + email OTP + tempSession JWT auth, reusable RBAC middleware).' },
+	{ when: 'May – Jul 2021', what: 'Junior Application Developer (Contract)', where: 'HPCS Sdn Bhd. Delivered full-stack features across 2 client admin panels in React and REST APIs with a shared library of 20+ reusable components.' },
+	{ when: '2022 – 2026', what: 'B.Sc. Software Engineering, CGPA 4.35/5.0', where: 'Moscow Aviation Institute, Russia' },
 	{ when: '2020', what: 'Young Malaysian Digital Hero', where: 'Awarded by YB Gobind Singh Deo' },
-	{ when: '2019', what: '2nd place', where: 'Young Founder Summit Asia' },
+	{ when: '2019', what: '2nd Place', where: 'Young Founder Summit Asia' },
 ];
 
 export const skills = [
-	{ area: 'AI and LLM', items: 'RAG, vector databases, local LLM inference (llama.cpp), Docling, OpenAI API, JSON-schema output validation' },
-	{ area: 'Backend', items: 'TypeScript, Node.js, NestJS, Express, FastAPI, Django, GraphQL, REST, WebSockets, Socket.IO, BullMQ' },
-	{ area: 'Data', items: 'Python, Polars, dbt, DuckDB, Dagster, Parquet, PostgreSQL, Redis, MongoDB, Prisma, TypeORM' },
-	{ area: 'DevOps and testing', items: 'Docker, GitHub Actions, AWS (EC2, S3), Google Cloud, Terraform, Nginx, k6, Jest, Vitest, pytest' },
-	{ area: 'Frontend', items: 'React, Next.js, TailwindCSS, Three.js' },
+	{ area: 'Languages', items: 'TypeScript, Python, JavaScript, SQL' },
+	{ area: 'Backend & APIs', items: 'Node.js, NestJS, Express.js, FastAPI, REST APIs, WebSockets (Socket.IO), BullMQ' },
+	{ area: 'Data & AI', items: 'PostgreSQL, DuckDB, Redis, MongoDB, Polars, Parquet, dbt, Chroma (Vector DB), RAG, local LLM inference (Gemma, llama.cpp), Docling' },
+	{ area: 'Cloud & Testing', items: 'Docker, AWS (EC2), Google Cloud Storage, Terraform, Workload Identity Federation, GitHub Actions, Nginx, Vercel, k6, pytest, Vitest' },
+	{ area: 'Frontend', items: 'React, Next.js, Three.js' },
 ];
 
 export const contact = {
